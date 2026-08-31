@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useShop } from '@/app/components/CartContext';
 
 export default function Toast() {
-  const { toast, setCartOpen } = useShop();
+  const { toast, setCartOpen, setDetailId } = useShop();
   return (
     <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-[110] flex justify-center px-4">
       <AnimatePresence>
@@ -18,7 +18,11 @@ export default function Toast() {
             role="status"
           >
             <span className="text-xs">{toast}</span>
-            <button type="button" onClick={() => setCartOpen(true)} className="lnk shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+            <button
+              type="button"
+              onClick={() => { setDetailId(null); setCartOpen(true); }}
+              className="lnk shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold"
+            >
               View cart
             </button>
           </motion.div>
@@ -27,3 +31,4 @@ export default function Toast() {
     </div>
   );
 }
+

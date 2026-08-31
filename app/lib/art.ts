@@ -179,7 +179,7 @@ export function grape(ctx: CanvasRenderingContext2D, x: number, y: number, r: nu
   ctx.stroke();
 }
 
-export function leaf(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, angle: number, fill = C.leaf) {
+export function leaf(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, angle: number, fill: string = C.leaf) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);

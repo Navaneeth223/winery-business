@@ -6,7 +6,7 @@
 ———————————————————————————————————————————————— */
 
 import type { BottleTint } from './brand';
-import { C, TAU, rgba } from './art';
+import { C, TAU, disc, rgba, rng } from './art';
 
 interface GlassGrad { base: string; edge: string; hi: string }
 
