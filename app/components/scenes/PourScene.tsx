@@ -65,15 +65,15 @@ function draw(p: number, t: number, ctx: CanvasRenderingContext2D, w: number, h:
   ctx.fillStyle = linFill(ctx, 0, 0, 0, h, [[0, '#181009'], [0.6, '#0f0a08'], [1, '#0b0706']]);
   ctx.fillRect(0, 0, w, h);
 
-  const gx = w * (narrow ? 0.5 : 0.46);
-  const gBase = h * 0.88;
-  const gh = h * 0.34;
-  const bh = h * 0.42;
-  const tilt = lerp(0.12, 1.15, easeInOut(seg(p, 0.05, 0.4)));
-  const bxc = w * (narrow ? 0.66 : 0.62);
-  const byc = h * 0.17;
+  const gx = w * (narrow ? 0.68 : 0.72);
+  const gBase = h * 0.82;
+  const gh = h * (narrow ? 0.28 : 0.32);
+  const bh = h * (narrow ? 0.25 : 0.3);
+  const tilt = lerp(0.2, 0.72, easeInOut(seg(p, 0.05, 0.4)));
+  const bxc = w * (narrow ? 0.34 : 0.36);
+  const byc = h * 0.62;
 
-  glow(ctx, bxc, h * 0.2, h * 0.5, '#caa06a', 0.1);
+  glow(ctx, bxc, h * 0.3, h * 0.5, '#caa06a', 0.1);
   glow(ctx, gx, gBase - gh * 0.6, h * 0.4, C.gold, 0.06);
 
   drawBottle(ctx, bxc, byc, bh, tilt, { tint: 'rouge', capsule: '#4a1226', label: 'Grand Clos', sub: '2021' });
@@ -84,22 +84,21 @@ function draw(p: number, t: number, ctx: CanvasRenderingContext2D, w: number, h:
   const surfaceY = rimY + (1 - fill) * gh * 0.55;
 
   if (pour > 0 && pour < 1) {
-    // the bottle's lip in world space (rotated about its foot point)
-    const lipX = bxc + bh * Math.sin(tilt);
-    const lipY = byc - bh * Math.cos(tilt);
-    drawStream(ctx, lipX, lipY, gx, surfaceY + 4, h * 0.006 + pour * h * 0.003, h * 0.009, t);
-    drawSplash(ctx, gx, surfaceY, h * 0.022, (t * 1.3) % 1);
+    const lipX = bxc + bh * 0.58 * Math.sin(tilt);
+    const lipY = byc - bh * 0.78 * Math.cos(tilt);
+    const streamW = h * 0.01 + pour * h * 0.012;
+    drawStream(ctx, lipX, lipY, gx + 8, surfaceY + 5, streamW, streamW * 1.5, t);
+    drawSplash(ctx, gx + 8, surfaceY + 4, h * 0.025, (t * 1.3) % 1);
   }
 
   drawGlass(ctx, gx, gBase, gh, fill);
 
-  // as the glass fills, light floods — the hand-over to the collection
   const bloom = seg(p, 0.84, 1);
   if (bloom > 0) {
-    const rr = easeOutCubic(bloom) * Math.max(w, h) * 1.35;
+    const rr = easeOutCubic(bloom) * Math.max(w, h) * 1.2;
     const bg = ctx.createRadialGradient(gx, gBase - gh * 0.55, 0, gx, gBase - gh * 0.55, rr);
     bg.addColorStop(0, 'rgba(243,235,221,1)');
-    bg.addColorStop(0.55, 'rgba(243,235,221,0.97)');
+    bg.addColorStop(0.45, 'rgba(243,235,221,0.9)');
     bg.addColorStop(1, 'rgba(243,235,221,0)');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
